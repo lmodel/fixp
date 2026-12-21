@@ -1,5 +1,17 @@
 # Change Log
 
+## 2026-12-21
+
+* **Changed**: README.md now adds that most of the five SSSOM sets' named classes no longer exist; the page said only that the rows were guesses.
+* **Changed**: dropped `just lint` from the regenerate step; CONTRIBUTING.md's edit-the-schema bullet no longer names it, and only CI's own, separate lint step does.
+* **Changed**: added the release job's Environment gating, the no-branch-rule note and the below-1.0.0 baseline-tag step, and the pull-request title rule; CONTRIBUTING.md's Releasing section now states all four, and links to SECURITY.md for the Environment.
+* **Changed**: added that required reviewers and secret scanning are not yet enforced, and that AI_COVENANT.md, not this gate, answers for the bundle's truth; both are in SECURITY.md's current text. Linked to the workflows and the covenant that section names.
+* **Changed**: `website/site.toml` no longer redirects `/elements`; only `/about` and the schema pages redirect now.
+* **Changed**: added that an exchange's messages stay values inside it, and the Obsidian *Known LOKF types* setting README.md now names.
+* **Changed**: added that the covenant binds the scheduled knowledge-librarian agent as it binds a person, per CONTRIBUTING.md's Using AI tools section, and linked the two concepts; the covenant had no relation to another concept.
+* **Changed**: linked the licence policy to the upstream copy dataset, which its own text already names as where FIX's unchanged files sit; the policy had no relation to another concept.
+* **Changed**: linked lint-and-docs to the security policy, since its own text says the workflow holds SECURITY.md to a word budget; the workflow had no relation to another concept.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

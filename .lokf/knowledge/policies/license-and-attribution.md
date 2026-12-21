@@ -18,8 +18,10 @@ sources:
   - resource: LICENSE
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T09:30:50Z"
+  at: "2026-12-21T12:38:51Z"
 status: draft
+about:
+  - https://w3id.org/lmodel/fixp/knowledge/datasets/upstream-copy
 ---
 
 # Licence and attribution
