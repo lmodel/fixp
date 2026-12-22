@@ -18,13 +18,13 @@ sources:
     title: lokf_adapt_roots
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:20:16Z"
+  at: "2026-12-21T12:38:51Z"
 status: draft
 ---
 
 # The adapt copy
 
-The copy roots an exchange and a rules-of-engagement record on `Concept`, and `just lokf-adapt-check` says when it is stale. It keeps `message_kind` as a plain key, so inside a concept a message is matched by its fields.[^readme.md]
+The copy roots an exchange and a rules-of-engagement record on `Concept`, and `just lokf-adapt-check` says when it is stale. An exchange's messages stay values inside it, and in Obsidian a host adds `FixpExchange` and `FixpRulesOfEngagement` to the KTL plugins' *Known LOKF types* setting. It keeps `message_kind` as a plain key, so inside a concept a message is matched by its fields.[^readme.md]
 
 It keeps every class and slot of the source, with two exceptions: it drops `id` for LOKF's, and folds `description` into LOKF's. It renames nothing.[^test_schema_rules.py]
 

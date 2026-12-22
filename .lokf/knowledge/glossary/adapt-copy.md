@@ -13,6 +13,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-06T21:20:16Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:51Z"
 ---
 
 # Adapt copy

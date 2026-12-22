@@ -13,13 +13,13 @@ sources:
     resource: website/README.md
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T02:36:06Z"
+  at: "2026-12-21T12:38:51Z"
 status: draft
 ---
 
 # Documentation site
 
-The site replaces the mkdocs site. Its options redirect the old pages, `/about` and `/elements`, to the new ones, and each old schema page to the page of the same name. A class the schema renamed has no such page.[^site.toml]
+The site replaces the mkdocs site. Its options redirect the old page `/about` to the new one, and each old schema page to the page of the same name. A class the schema renamed has no such page.[^site.toml]
 
 `website/README.md` says how to build it.[^website-readme.md]
 
