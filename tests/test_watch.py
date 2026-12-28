@@ -7,6 +7,7 @@ what the report says in each case the watch knows.
 
 import http.client
 import importlib.util
+import urllib.error
 from pathlib import Path
 
 import pytest
@@ -177,7 +178,7 @@ def test_a_truncated_listing_cannot_finish(watch, capsys):
 @pytest.mark.parametrize(
     "failure",
     [
-        OSError("refused"),
+        ConnectionRefusedError("refused"),
         http.client.RemoteDisconnected("cut"),
         KeyError("tree"),
         ValueError("too large"),
@@ -188,7 +189,7 @@ def test_a_failed_request_cannot_finish_and_is_quoted(watch, capsys, failure):
     answers = _answers(watch)
     answers[f"/{watch.SPEC}/tags?per_page=100&page=1"] = failure
     code, report = _run(watch, answers, capsys)
-    assert code == 1
+    assert code == (2 if watch._unanswered(failure) else 1)
     assert "The new editions check could not finish" in report
 
 
@@ -248,3 +249,24 @@ def test_the_watch_reads_only_github():
     addresses = [part.split('"')[0] for part in text.split("https://")[1:]]
     assert addresses
     assert all(address.startswith("api.github.com") for address in addresses), addresses
+
+
+@pytest.mark.parametrize(
+    ("err", "unanswered"),
+    [
+        (urllib.error.HTTPError("https://x.example", 403, "no", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 429, "wait", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 503, "busy", None, None), True),
+        (urllib.error.URLError(ConnectionRefusedError()), True),
+        (TimeoutError(), True),
+        (http.client.IncompleteRead(b""), True),
+        (urllib.error.HTTPError("https://x.example", 404, "gone", None, None), False),
+        (urllib.error.HTTPError("https://x.example", 302, "moved", None, None), False),
+        (urllib.error.URLError("refused a redirect"), False),
+        (ValueError("another shape"), False),
+        (FileNotFoundError("a pinned copy"), False),
+    ],
+)
+def test_which_failures_mean_no_answer(watch, err, unanswered):
+    """Only a source that refuses, is busy or breaks off did not answer."""
+    assert watch._unanswered(err) is unanswered
