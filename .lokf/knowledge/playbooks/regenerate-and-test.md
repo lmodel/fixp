@@ -3,7 +3,7 @@ type: Playbook
 id: https://w3id.org/lmodel/fixp/knowledge/playbooks/regenerate-and-test
 genre: how-to
 title: Regenerate and test
-description: "How to change the schema: edit a module under `src/fixp/schema/`, run `just lint`, `just gen-project`, `just gen-doc`, `just lokf-adapt` and `just test`, and commit what they write."
+description: "How to change the schema: edit a module under `src/fixp/schema/`, run `just gen-project`, `just gen-doc` and `just lokf-adapt`, and commit the output."
 references:
   - https://w3id.org/lmodel/fixp/knowledge/datasets/generated-artefacts
 sources:
@@ -18,14 +18,14 @@ sources:
     title: the lint step
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T08:48:23Z"
+  at: "2026-12-21T12:38:51Z"
 status: draft
 ---
 
 # Regenerate and test
 
 1. Edit a module under `src/fixp/schema/`.[^contributing.md]
-2. Run `just lint`, `just gen-project`, `just gen-doc` and `just lokf-adapt`.[^contributing.md]
+2. Run `just gen-project`, `just gen-doc` and `just lokf-adapt`.[^contributing.md]
 3. Run `just test`, which generates the schema into `tmp/`, runs `pytest`, and runs the example runner.[^justfile]
 4. Commit the output. CI runs `just lint` and `just lokf-adapt-check` on Python 3.13, and `just test` on each version.[^main.yaml]
 

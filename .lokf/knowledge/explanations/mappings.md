@@ -19,7 +19,7 @@ sources:
   - resource: tests/test_mappings.py
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T08:48:23Z"
+  at: "2026-12-21T12:38:51Z"
 status: draft
 ---
 
@@ -27,7 +27,7 @@ status: draft
 
 A record of `SbeMessageV1` or `OrchestraMessageV10` defines a kind of message, while an instance of `FixpMessage` is one message, so neither mapping is close.[^about.md]
 
-The five SSSOM sets are gone: their rows were the project's guesses, not FIX's statements.[^readme.md]
+The five SSSOM sets are gone: their rows were the project's guesses, not FIX's statements, and most named classes that no longer exist.[^readme.md]
 
 [^about.md]: docs/about.md, Mappings
 [^readme.md]: README.md, Mappings

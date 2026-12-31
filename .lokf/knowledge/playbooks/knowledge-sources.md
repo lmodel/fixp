@@ -106,6 +106,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-15T20:57:11Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:51Z"
 ---
 
 # Knowledge sources map
